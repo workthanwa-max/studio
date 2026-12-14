@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "episode_id": "ep-001",
+  "fps": 30,
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "scenes": [
+    {
+      "scene_id": "scene-001",
+      "start_frame": 0,
+      "end_frame": 180,
+      "events": [
+        {
+          "event_id": "event-001",
+          "line_id": "line-001",
+          "actor": "char-base-female",
+          "start_frame": 10,
+          "end_frame": 170,
+          "action": "talk",
+          "subtitle": "นี่คือบทพูดตัวอย่างบนเวทีตั้งต้น สำหรับทดสอบโมเดลและจังหวะก่อนเริ่มสร้างเรื่องจริง"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene-002",
+      "start_frame": 180,
+      "end_frame": 360,
+      "events": [
+        {
+          "event_id": "event-002",
+          "line_id": "line-002",
+          "actor": "char-base-male",
+          "start_frame": 190,
+          "end_frame": 350,
+          "action": "talk",
+          "subtitle": "ข้อมูลทั้งหมดในโปรเจ็กต์นี้อ้างอิงจากของตั้งต้นในระบบ โดยไม่กระทบไฟล์ต้นฉบับ"
+        }
+      ]
+    }
+  ]
+}

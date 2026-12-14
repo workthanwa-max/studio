@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "episode_id": "ep-001",
+  "logline": "โครงสร้างตอนตัวอย่างที่ใช้โมเดลเปลือยตั้งต้นและเวทีกลางของระบบ (Studio Neutral Stage)",
+  "characters": [
+    {
+      "character_id": "char-base-female",
+      "asset_id": "default-base-female",
+      "name": "ตัวละครตั้งต้น A (Base Female)",
+      "traits": [
+        "โมเดลเปลือยตั้งต้น",
+        "ค่าเริ่มต้น"
+      ]
+    },
+    {
+      "character_id": "char-base-male",
+      "asset_id": "default-base-male",
+      "name": "ตัวละครตั้งต้น B (Base Male)",
+      "traits": [
+        "โมเดลเปลือยตั้งต้น",
+        "ค่าเริ่มต้น"
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "environment_id": "env-studio-stage",
+      "asset_id": "default-studio-stage",
+      "name": "เวทีมาตรฐาน (Studio Neutral Stage)"
+    }
+  ],
+  "dialogue": [
+    {
+      "line_id": "line-001",
+      "character_id": "char-base-female",
+      "text": "นี่คือบทพูดตัวอย่างบนเวทีตั้งต้น สำหรับทดสอบโมเดลและจังหวะก่อนเริ่มสร้างเรื่องจริง",
+      "voice_id": "th-female-01",
+      "emotion": "neutral"
+    },
+    {
+      "line_id": "line-002",
+      "character_id": "char-base-male",
+      "text": "ข้อมูลทั้งหมดในโปรเจ็กต์นี้อ้างอิงจากของตั้งต้นในระบบ โดยไม่กระทบไฟล์ต้นฉบับ",
+      "voice_id": "th-male-01",
+      "emotion": "neutral"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene-001",
+      "title": "ซีนตัวอย่างที่ 1 (ตั้งต้น)",
+      "summary": "ทดสอบโมเดลเปลือยตั้งต้น A บน Studio Neutral Stage",
+      "environment_id": "env-studio-stage",
+      "character_ids": [
+        "char-base-female"
+      ],
+      "dialogue_ids": [
+        "line-001"
+      ]
+    },
+    {
+      "scene_id": "scene-002",
+      "title": "ซีนตัวอย่างที่ 2 (ตั้งต้น)",
+      "summary": "ทดสอบโมเดลเปลือยตั้งต้น B บน Studio Neutral Stage",
+      "environment_id": "env-studio-stage",
+      "character_ids": [
+        "char-base-male"
+      ],
+      "dialogue_ids": [
+        "line-002"
+      ]
+    }
+  ]
+}

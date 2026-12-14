@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.local/schemas/npr-asset-manifest.schema.json",
+  "title": "3D NPR asset manifest",
+  "type": "object",
+  "required": ["schema_version", "assets"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "kind", "path", "format", "license"],
+        "properties": {
+          "asset_id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["character", "environment", "prop"]},
+          "path": {"type": "string", "minLength": 1},
+          "format": {"enum": ["vrm", "glb", "blend"]},
+          "rig_map": {"type": "object", "additionalProperties": {"type": "string"}},
+          "animations": {"type": "object", "additionalProperties": {"type": "string"}},
+          "license": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

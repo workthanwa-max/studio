@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.runtime/
+skills/
+projects/**/build/
+projects/**/media/
+projects/**/.tmp/
+projects/**/assets/asset-review.template.json
+projects/last-train/
+projects/tomorrow-call/
+*.sqlite3
+*.vrm
+*.wav
+*.mp4
+*.blend1

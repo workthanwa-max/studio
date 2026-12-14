@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.local/schemas/qa-report.schema.json",
+  "title": "Final release QA report",
+  "type": "object",
+  "required": ["schema_version", "status", "video", "audio", "dialogue_events"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {"enum": ["PASSED", "FAILED"]},
+    "video": {"type": "object", "required": ["codec", "width", "height", "fps", "duration_seconds", "duration_tolerance_frames"], "properties": {"codec": {"type": "string"}, "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1}, "fps": {"type": "integer", "minimum": 1}, "duration_seconds": {"type": "number", "exclusiveMinimum": 0}, "duration_tolerance_frames": {"const": 1}}, "additionalProperties": true},
+    "audio": {"type": "object", "required": ["codec", "sample_rate", "channels", "integrated_loudness_lufs", "true_peak_dbtp", "loudness_target_lufs", "true_peak_ceiling_dbtp"], "properties": {"codec": {"type": "string"}, "sample_rate": {"type": "integer", "minimum": 1}, "channels": {"type": "integer", "minimum": 1}, "integrated_loudness_lufs": {"type": "number"}, "true_peak_dbtp": {"type": "number"}, "loudness_target_lufs": {"const": -14}, "true_peak_ceiling_dbtp": {"const": -1}}, "additionalProperties": true},
+    "dialogue_events": {"type": "integer", "minimum": 1}
+  },
+  "additionalProperties": false
+}

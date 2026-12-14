@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.local/schemas/episode.schema.json",
+  "title": "Episode metadata",
+  "type": "object",
+  "required": ["schema_version", "episode_id", "series_id", "episode_number", "title", "status"],
+  "properties": {"schema_version": {"const": 1}, "episode_id": {"type": "string", "minLength": 1}, "series_id": {"type": "string", "minLength": 1}, "episode_number": {"type": "integer", "minimum": 1}, "title": {"type": "string", "minLength": 1}, "status": {"type": "string"}},
+  "additionalProperties": true
+}

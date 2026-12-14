@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "scene_id": "scene-002",
+  "asset_ids": [
+    "default-base-male",
+    "default-studio-stage"
+  ],
+  "camera": {
+    "preset": "over_the_shoulder",
+    "target": "char-base-male",
+    "motion": "static"
+  },
+  "lighting": {
+    "preset": "studio-stage",
+    "key_intensity": 1.0,
+    "accent_color": "#ffffff"
+  },
+  "blocking": [
+    {
+      "character_id": "char-base-male",
+      "position": [0.0, 0.0, 0.0],
+      "action": "talk_gesture",
+      "emotion": "neutral"
+    }
+  ],
+  "notes": "ซีนตัวอย่างใช้โมเดลเปลือยตั้งต้นและเวทีกลาง"
+}

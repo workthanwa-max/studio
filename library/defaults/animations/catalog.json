@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "actions": {
+    "idle_relaxed": { "clip": "defaults://animations/idle.fbx", "hand_pose": "relaxed", "speed": 1.0, "arm_drop_deg": 78 },
+    "idle_tense": { "clip": "defaults://animations/idle.fbx", "hand_pose": "clench", "speed": 1.15, "arm_drop_deg": 72 },
+    "walk": { "clip": "defaults://animations/walk.fbx", "hand_pose": "relaxed", "speed": 1.0, "arm_drop_deg": 75 },
+    "run": { "clip": "defaults://animations/walk.fbx", "hand_pose": "clench", "speed": 1.55, "arm_drop_deg": 65 },
+    "board_train": { "clip": "defaults://animations/walk.fbx", "hand_pose": "relaxed", "speed": 0.9, "arm_drop_deg": 74 },
+    "sit": { "clip": "defaults://animations/idle.fbx", "hand_pose": "relaxed", "speed": 0.8, "arm_drop_deg": 70 },
+    "talk_calm": { "clip": "defaults://animations/idle.fbx", "hand_pose": "talk", "speed": 1.0, "arm_drop_deg": 68 },
+    "talk_gesture": { "clip": "defaults://animations/idle.fbx", "hand_pose": "talk", "speed": 1.1, "arm_drop_deg": 64 },
+    "talk_intense": { "clip": "defaults://animations/idle.fbx", "hand_pose": "talk", "speed": 1.35, "arm_drop_deg": 58 },
+    "point_clock": { "clip": "defaults://animations/look_at_object.fbx", "hand_pose": "point", "speed": 1.0, "arm_drop_deg": 45 },
+    "hold_ticket": { "clip": "defaults://animations/look_at_object.fbx", "hand_pose": "hold", "speed": 1.0, "arm_drop_deg": 55, "hand_socket": "rightHand" },
+    "hold_object": { "clip": "defaults://animations/look_at_object.fbx", "hand_pose": "hold", "speed": 1.0, "arm_drop_deg": 55, "hand_socket": "rightHand" },
+    "turn_head": { "clip": "defaults://animations/idle.fbx", "hand_pose": "relaxed", "speed": 1.0, "arm_drop_deg": 76 },
+    "fear_step_back": { "clip": "defaults://animations/walk.fbx", "hand_pose": "open", "speed": 1.2, "arm_drop_deg": 60 }
+  }
+}

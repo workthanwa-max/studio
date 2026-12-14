@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.local/schemas/asset-review.schema.json",
+  "title": "Per-asset VLM review",
+  "type": "object",
+  "required": ["schema_version", "assets"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "input_hash", "pass", "issues", "fix_hint", "checklist"],
+        "properties": {
+          "asset_id": {"type": "string"},
+          "input_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "pass": {"type": "boolean"},
+          "issues": {"type": "array", "items": {"type": "string"}},
+          "fix_hint": {"type": "string"},
+          "checklist": {
+            "type": "object",
+            "required": ["loads", "thumbnail_readable", "identity_matches"],
+            "properties": {"loads": {"type": "boolean"}, "thumbnail_readable": {"type": "boolean"}, "identity_matches": {"type": "boolean"}},
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

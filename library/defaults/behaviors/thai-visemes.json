@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "language": "th-TH",
+  "dialect": "Central Thai (ไทยภาคกลาง)",
+  "visemes": {
+    "aa": { "vowels": ["ะ", "า", "ำ", "ไ", "ใ", "ั"], "mouth_open": 0.78, "jaw_drop": 0.70, "description": "สระ อะ / อา / อำ" },
+    "ih": { "vowels": ["ิ", "ี", "ึ", "ื"], "mouth_open": 0.35, "lip_spread": 0.75, "description": "สระ อิ / อี / อึ / อือ" },
+    "ou": { "vowels": ["ุ", "ู"], "mouth_open": 0.25, "lip_round": 0.85, "description": "สระ อุ / อู" },
+    "ee": { "vowels": ["เ", "แ"], "mouth_open": 0.52, "lip_spread": 0.45, "description": "สระ เอะ / เอ / แอะ / แอ" },
+    "oh": { "vowels": ["โ", "อ"], "mouth_open": 0.55, "lip_round": 0.75, "description": "สระ โอะ / โอ / เอาะ / ออ" }
+  }
+}

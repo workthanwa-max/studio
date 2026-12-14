@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.local/schemas/story-spec.schema.json",
+  "title": "Episode story specification",
+  "type": "object",
+  "required": ["schema_version", "episode_id", "logline", "characters", "environments", "dialogue", "scenes"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "episode_id": {"type": "string", "minLength": 1},
+    "logline": {"type": "string", "minLength": 1},
+    "characters": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["character_id", "asset_id", "name"], "properties": {"character_id": {"type": "string"}, "asset_id": {"type": "string"}, "name": {"type": "string"}}, "additionalProperties": true}},
+    "environments": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["environment_id", "asset_id"], "properties": {"environment_id": {"type": "string"}, "asset_id": {"type": "string"}}, "additionalProperties": true}},
+    "dialogue": {"type": "array", "items": {"type": "object", "required": ["line_id", "character_id", "text"], "properties": {"line_id": {"type": "string"}, "character_id": {"type": "string"}, "text": {"type": "string", "minLength": 1}, "voice_id": {"type": "string"}}, "additionalProperties": true}},
+    "scenes": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["scene_id", "environment_id", "character_ids", "summary"], "properties": {"scene_id": {"type": "string"}, "environment_id": {"type": "string"}, "character_ids": {"type": "array", "items": {"type": "string"}}, "asset_ids": {"type": "array", "items": {"type": "string"}}, "summary": {"type": "string"}}, "additionalProperties": true}}
+  },
+  "additionalProperties": true
+}

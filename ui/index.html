@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <title>Studio — Movie Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/theme/tokens.css?v=20261213-4" />
+    <link rel="stylesheet" href="/theme/studio.css?v=20261213-4" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
+          "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.2.0/lib/three-vrm.module.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Studio home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>studio<span class="brand-period">.</span><small>CODE-DRIVEN CINEMA</small></span>
+        </a>
+        <div class="side-label">ห้องสมุด</div>
+        <nav class="side-nav" aria-label="เมนูห้องสมุด">
+          <button class="nav-item active" id="libraryNav" data-symbol="▤" aria-label="คลังภาพยนตร์" aria-current="page"><span class="nav-label">คลังภาพยนตร์</span></button>
+          <button class="nav-item" id="studioNav" data-symbol="▦" aria-label="สตูดิโอ"><span class="nav-label">สตูดิโอ</span></button>
+          <button class="nav-item" id="realtimeNav" data-symbol="▶" aria-label="ห้องพรีวิวสด"><span class="nav-label">ห้องพรีวิวสด</span></button>
+          <button class="nav-item" id="archNav" data-symbol="◈" aria-label="สถาปัตยกรรม"><span class="nav-label">สถาปัตยกรรม</span></button>
+          <button class="nav-item" id="workflowNav" data-symbol="⇄" aria-label="ขั้นตอนการทำงาน"><span class="nav-label">ขั้นตอนการทำงาน</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="online-indicator">Local studio</div>
+          <div class="sidebar-note">ผลงานของคุณ<br /><b>สร้างด้วยโค้ด ทีละซีน</b></div>
+          <div class="version">STUDIO VIEWER <span>·</span> 1.0</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>ห้องสมุด</span><i>/</i><b id="crumbCurrent">ผลงานทั้งหมด</b></div>
+          <div class="topbar-right"><button class="refresh-button" id="refreshButton" title="โหลดรายการใหม่"><span>↻</span> รีเฟรช</button><span class="read-only">VIEW ONLY</span><div class="avatar">S</div></div>
+        </header>
+
+        <section class="content-wrap" id="libraryView">
+          <div class="page-heading library-intro">
+            <div><span class="eyebrow"><span class="eyebrow-line"></span> YOUR SCREENING ROOM</span><h1>คลังเรื่องราว<span class="title-dot">.</span></h1><p>เลือกเรื่องและตอนเพื่อดูฉบับที่มีอยู่ในระบบ</p></div>
+            <label class="library-search"><span aria-hidden="true">⌕</span><input id="seriesSearch" type="search" placeholder="ค้นหาเรื่อง..." aria-label="ค้นหาเรื่องในคลัง" /><kbd>/</kbd></label>
+          </div>
+          <div class="library-stats" id="libraryStats" aria-live="polite"></div>
+          <div id="loading" class="loading-state"><span class="loader"></span> กำลังโหลดคลังผลงาน...</div>
+          <div id="errorState" class="message-card hidden"><span class="message-symbol">!</span><div><b>เชื่อมต่อ Studio ไม่ได้</b><p id="errorText">ตรวจสอบว่าเซิร์ฟเวอร์กำลังทำงานอยู่</p></div><button id="retryButton">ลองอีกครั้ง</button></div>
+
+          <section id="seriesSection" class="hidden">
+            <div class="section-heading"><div><span class="section-kicker">THE COLLECTION</span><h2>เลือกเรื่องที่อยากดู</h2></div><span class="count-pill" id="seriesCount">0 เรื่อง</span></div>
+            <div id="seriesGrid" class="series-grid"></div>
+          </section>
+
+          <section id="episodeSection" class="hidden">
+            <button class="back-link" id="backButton"><span>←</span> กลับไปยังเรื่องทั้งหมด</button>
+            <div class="selected-series" id="selectedSeries"></div>
+            <div class="section-heading episode-heading"><div><span class="section-kicker">EPISODES</span><h2>รายการตอน</h2></div><span class="count-pill" id="episodeCount">0 ตอน</span></div>
+            <div class="episode-layout"><div id="episodeList" class="episode-list"></div>
+              <aside class="detail-card" id="detailPanel"><div class="detail-placeholder"><b>เลือกตอนเพื่อดูรายละเอียด</b><p>คลิปตัวอย่างและไฟล์ดาวน์โหลดจะแสดงตรงนี้</p></div></aside>
+            </div>
+          </section>
+
+          <div id="emptyState" class="empty-state hidden"><h2>ยังไม่มีเรื่องในคลัง</h2><p>เพิ่มซีรีส์และตอนในโฟลเดอร์ projects แล้วรีเฟรชหน้านี้</p></div>
+          <footer class="page-footer"><span>STUDIO <b>·</b> MADE FRAME BY FRAME</span><span>YOUR STORIES, IN MOTION</span></footer>
+        </section>
+
+        <section class="content-wrap hidden" id="studioView" aria-live="polite">
+          <div id="studioLoading" class="loading-state hidden"><span class="loader"></span><span>กำลังโหลดข้อมูล...</span></div>
+          <div id="studioError" class="message-card hidden"><span class="message-symbol">!</span><div><b>โหลดข้อมูลไม่สำเร็จ</b><p id="studioErrorText"></p></div><button id="studioRetry">ลองอีกครั้ง</button></div>
+
+          <section id="studioProjectsPage" class="hidden">
+            <div class="page-heading"><div><span class="eyebrow"><span class="eyebrow-line"></span> PROJECT WORKSPACE</span><h1>สตูดิโอ<span class="title-dot">.</span></h1><p>เปิดดูบท เสียง ตัวละคร ฉาก และไทม์ไลน์ของโปรเจ็กต์</p></div><button class="refresh-button" id="studioRefresh"><span>↻</span> รีเฟรชโปรเจ็กต์</button></div>
+            <div class="section-heading"><div><span class="section-kicker">PROJECTS</span><h2>รายการโปรเจ็กต์</h2></div><span class="count-pill" id="studioProjectCount"></span></div>
+            <div id="studioProjectsGrid" class="series-grid"></div>
+            <div id="studioProjectsEmpty" class="empty-state hidden"><h2>ยังไม่มีโปรเจ็กต์</h2><p>เพิ่มโปรเจ็กต์ในโฟลเดอร์ projects แล้วรีเฟรชรายการ</p></div>
+          </section>
+
+          <section id="studioProjectPage" class="hidden">
+            <button class="back-link" id="studioBackProjects"><span>←</span> กลับไปยังโปรเจ็กต์</button>
+            <div class="selected-series" id="studioProjectHeader"></div>
+            <div class="section-heading"><div><span class="section-kicker">WORKSPACE</span><h2>เลือกหัวข้อที่ต้องการดู</h2></div></div>
+            <div id="studioAreaCards" class="studio-area-grid"></div>
+          </section>
+
+          <section id="studioAreaPage" class="hidden">
+            <button class="back-link" id="studioBackProject"><span>←</span> กลับไปยังโปรเจ็กต์</button>
+            <div class="section-heading studio-area-heading"><div><span class="section-kicker" id="studioAreaKicker"></span><h2 id="studioAreaTitle"></h2><p id="studioAreaDescription"></p></div>
+              <label id="studioEpisodeFilter" class="episode-filter hidden">ตอน <select id="studioEpisodeSelect" aria-label="เลือกตอน"></select></label>
+            </div>
+            <div id="studioAreaContent"></div>
+          </section>
+          <footer class="page-footer"><span>STUDIO <b>·</b> READ ONLY</span><span>PROJECT SOURCE DATA</span></footer>
+        </section>
+        <section class="content-wrap hidden" id="realtimeView" aria-live="polite">
+          <div class="page-heading realtime-intro"><div><span class="eyebrow"><span class="eyebrow-line"></span> REALTIME SCREENING</span><h1>ห้องพรีวิวสด<span class="title-dot">.</span></h1><p>เลือกโปรเจ็กต์และตอนเพื่อดูภาพ เสียงพูด และซับตามเวลาในต้นฉบับ</p></div></div>
+          <div class="section-heading">
+            <div><span class="section-kicker">REALTIME STAGE</span><h2>เลือกสื่อที่ต้องการดู</h2></div>
+            <div class="rt-selectors">
+              <label>โปรเจ็กต์ <select id="rtProjectSelect" aria-label="เลือกโปรเจ็กต์"></select></label>
+              <label>ตอน <select id="rtEpisodeSelect" aria-label="เลือกตอน"></select></label>
+            </div>
+          </div>
+          <div class="rt-shell">
+            <div class="rt-view-switcher" role="group" aria-label="เลือกแหล่งภาพพรีวิว">
+              <button type="button" id="rtFinalMode" class="rt-mode-button" disabled>หนังฉบับเรนเดอร์</button>
+              <button type="button" id="rtLiveMode" class="rt-mode-button active" aria-pressed="true">พรีวิว 3D สด</button>
+              <span id="rtRenderStatus" class="rt-render-status">รอข้อมูลการเรนเดอร์</span>
+              <button type="button" class="rt-refresh-button" id="rtRefreshButton">↻ ตรวจไฟล์ล่าสุด</button>
+            </div>
+            <div id="rtVideoWrap" class="rt-video-wrap hidden">
+              <video id="rtFinalVideo" controls preload="metadata" playsinline></video>
+              <div class="rt-video-empty hidden" id="rtVideoError">เปิดไฟล์เรนเดอร์ไม่ได้ กรุณารีเฟรชสถานะ</div>
+            </div>
+            <div class="rt-stage-wrap" id="rtStageWrap">
+              <div id="rtCanvasHost" class="rt-canvas-host"></div>
+              <div id="rtOverlay" class="rt-overlay">กำลังเตรียมเวที 3 มิติ...</div>
+              <div id="rtHud" class="rt-hud">
+                <span id="rtSceneBadge">ซีน 1</span>
+                <span id="rtEmotionBadge">ปกติ</span>
+                <span id="rtFpsBadge">60 FPS</span>
+              </div>
+              <div id="rtSubtitle" class="rt-subtitle hidden"></div>
+            </div>
+            <div class="rt-transport">
+              <div class="rt-transport-left">
+                <button type="button" class="insp-btn insp-btn-primary" id="rtPlayBtn">▶ เล่น</button>
+                <button type="button" class="insp-btn" id="rtResetBtn">⏮ เริ่มใหม่</button>
+                <span id="rtTimeLabel" class="rt-time-label">0:00 / 1:00</span>
+              </div>
+              <input type="range" id="rtScrubber" class="rt-scrubber" min="0" max="60" step="0.05" value="0" aria-label="เลื่อนเวลา" />
+              <div class="rt-transport-right">
+                <button type="button" class="insp-btn" id="rtCameraBtn">กล้อง: ตามซีน</button>
+                <button type="button" class="insp-btn" id="rtRecordBtn">● บันทึก WebM</button>
+              </div>
+            </div>
+            <div id="rtScenePills" class="rt-scene-pills"></div>
+            <div id="rtLiveStatusBar" class="rt-live-status-bar" aria-live="polite">
+              <div class="rt-status-chip"><span>เวลา / เฟรม</span><strong id="rtStatusFrame">0:00 · เฟรม 0</strong></div>
+              <div class="rt-status-chip"><span>ซีนปัจจุบัน</span><strong id="rtStatusScene">—</strong></div>
+              <div class="rt-status-chip"><span>เสียงพูด / จังหวะ</span><strong id="rtStatusAudio">ไม่มีเสียงพูด</strong></div>
+              <div class="rt-status-chip"><span>ซับไตเติล</span><strong id="rtStatusSub">—</strong></div>
+            </div>
+            <div id="rtDirectorAudit" class="rt-director-audit" aria-live="polite"></div>
+            <section id="rtTimelineSection" class="rt-timeline-section">
+              <div class="section-heading">
+                <div><span class="section-kicker">TIMELINE · ภาพ เสียง และจังหวะ</span><h2>ไทม์ไลน์ที่ซิงค์กับวิดีโอตามเวลา</h2></div>
+              </div>
+              <div id="rtTimelineHost"></div>
+            </section>
+            <section id="rtRenderQueueSection" class="rt-queue-section">
+              <div class="section-heading">
+                <div><span class="section-kicker">POSTGRESQL RENDER QUEUE</span><h2>คิวงานเรนเดอร์และมาสเตอร์วิดีโอ</h2></div>
+                <div class="rt-queue-actions">
+                  <button type="button" class="insp-btn" id="rtQueuePreviewBtn">+ คิว Preview (EEVEE)</button>
+                  <button type="button" class="insp-btn" id="rtQueueRenderBtn">+ คิวเรนเดอร์ทั้งตอน</button>
+                  <button type="button" class="insp-btn" id="rtQueueMuxBtn">+ คิว Master (เสียง+ซับ)</button>
+                  <button type="button" class="insp-btn" id="rtQueueRefreshBtn">↻ อัปเดตคิว</button>
+                </div>
+              </div>
+              <div id="rtRenderJobList" class="rt-job-list"></div>
+            </section>
+          </div>
+          <footer class="page-footer"><span>STUDIO <b>·</b> REALTIME STAGE</span><span>THREE.JS + THREE-VRM PREVIEW</span></footer>
+        </section>
+
+        <section class="content-wrap hidden" id="architectureView" aria-live="polite">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-line"></span> SOFTWARE ENGINEERING ARCHITECTURE</span>
+              <h1>สถาปัตยกรรมระบบ<span class="title-dot">.</span></h1>
+              <p>โครงสร้าง Modular Monolith, Ports &amp; Adapters และฐานข้อมูล PostgreSQL (Docker) สำหรับ Timing และ Metadata</p>
+            </div>
+            <div class="arch-toolbar">
+              <span id="archDbBadge" class="arch-db-badge">กำลังตรวจสถานะฐานข้อมูล...</span>
+              <div class="arch-view-toggle" role="group" aria-label="สลับมุมมองสถาปัตยกรรม">
+                <button type="button" id="archDiagramBtn" class="rt-mode-button active" aria-pressed="true">แบบ Diagram</button>
+                <button type="button" id="archListBtn" class="rt-mode-button" aria-pressed="false">แบบรายการ</button>
+              </div>
+            </div>
+          </div>
+          <div id="archContent"></div>
+          <footer class="page-footer"><span>STUDIO <b>·</b> ARCHITECTURE</span><span>MODULAR MONOLITH · PORTS &amp; ADAPTERS</span></footer>
+        </section>
+
+        <section class="content-wrap hidden" id="workflowView" aria-live="polite">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-line"></span> END-TO-END PRODUCTION PIPELINE</span>
+              <h1>ขั้นตอนการทำงาน<span class="title-dot">.</span></h1>
+              <p>ลำดับการทำงาน 6 ขั้นตอนตั้งแต่ต้นจนจบสำหรับการสร้างภาพยนตร์ 1 เรื่อง พร้อม Gate ตรวจสอบอัตโนมัติ</p>
+            </div>
+          </div>
+          <div id="workflowContent"></div>
+          <footer class="page-footer"><span>STUDIO <b>·</b> PRODUCTION WORKFLOW</span><span>6-STAGE HARD-GATED PIPELINE</span></footer>
+        </section>
+      </main>
+    </div>
+    <script src="/services/catalog-api.js?v=20261213-4" defer></script>
+    <script type="module" src="/components/vrm-inspector.js?v=20261213-4"></script>
+    <script type="module" src="/pages/realtime.js?v=20261213-8"></script>
+    <script src="/pages/library.js?v=20261213-5" defer></script>
+    <script src="/pages/studio.js?v=20261213-5" defer></script>
+    <script src="/pages/architecture.js?v=20261213-8" defer></script>
+    <script src="/pages/workflow.js?v=20261213-5" defer></script>
+    <script src="/app.js?v=20261213-5" defer></script>
+  </body>
+</html>

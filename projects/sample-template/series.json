@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "series_id": "sample-template",
+  "title": "โปรเจ็กต์ตัวอย่าง (ค่าตั้งต้น)",
+  "language": "th",
+  "visual_style": "studio-default-template",
+  "target_episode_seconds": 12,
+  "canon": {
+    "setting": "เวทีมาตรฐานว่างเปล่า (Studio Neutral Stage) สำหรับเริ่มต้นสร้างเรื่องใหม่",
+    "rules": [
+      "ใช้โมเดล VRM เปลือยตั้งต้นจาก library/defaults/ เท่านั้น",
+      "เมื่อสร้างเรื่องจริง ให้โคลนโมเดลแยกออกไปยังโฟลเดอร์ของเรื่องนั้น"
+    ]
+  }
+}

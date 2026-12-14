@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "blender_release_line": "4.5 LTS",
+  "blender_version": "4.5.17",
+  "render_engine": "CYCLES",
+  "preview_engine": "CYCLES_CPU",
+  "device": "CPU",
+  "fallback_device": "CPU",
+  "use_denoising": true,
+  "use_adaptive_sampling": true,
+  "vrm_addon_module": "io_scene_vrm",
+  "vrm_addon_version": "4.10.4",
+  "vrm_addon_script_root": ".runtime/blender-user/scripts",
+  "vrm_addon_config_root": ".runtime/blender-user/config",
+  "vrm_target": "VRM 0.x or VRM 1.0 Humanoid",
+  "animation_source": "VRMA, Mixamo, or Quaternius Universal/KinemIQ FBX and GLB clips retargeted in the Blender scene loader",
+  "outline": "inverted hull solidify",
+  "color_management": "AgX"
+}

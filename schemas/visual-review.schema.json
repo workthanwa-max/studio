@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.local/schemas/visual-review.schema.json",
+  "title": "Per-scene VLM visual review",
+  "type": "object",
+  "required": ["schema_version", "scenes"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scene_id", "preview_hash", "pass", "issues", "fix_hint", "checklist"],
+        "properties": {
+          "scene_id": {"type": "string"},
+          "preview_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "pass": {"type": "boolean"},
+          "issues": {"type": "array", "items": {"type": "string"}},
+          "fix_hint": {"type": "string"},
+          "checklist": {
+            "type": "object",
+            "required": ["head_in_frame", "grounded", "unobstructed", "exposure_ok", "mood_matches"],
+            "properties": {
+              "head_in_frame": {"type": "boolean"},
+              "grounded": {"type": "boolean"},
+              "unobstructed": {"type": "boolean"},
+              "exposure_ok": {"type": "boolean"},
+              "mood_matches": {"type": "boolean"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

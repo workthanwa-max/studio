@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.local/schemas/scene.schema.json",
+  "title": "Engine-neutral scene specification",
+  "type": "object",
+  "required": ["schema_version", "scene_id", "asset_ids", "camera", "lighting", "blocking"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "scene_id": {"type": "string", "minLength": 1},
+    "asset_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "camera": {"type": "object", "required": ["preset", "target", "motion"], "properties": {"preset": {"type": "string"}, "target": {"type": "string"}, "motion": {"type": "string", "enum": ["push_in", "pan_left", "pan_right", "pull_back", "track", "static"]}, "focus_prop": {"type": "string"}, "start": {"$ref": "#/$defs/vector3"}, "end": {"$ref": "#/$defs/vector3"}}, "additionalProperties": false},
+    "shots": {"type": "array", "items": {"type": "object", "required": ["shot_id", "preset", "start_frame", "end_frame"], "properties": {"shot_id": {"type": "string"}, "preset": {"type": "string"}, "start_frame": {"type": "integer", "minimum": 0}, "end_frame": {"type": "integer", "minimum": 1}, "motion": {"type": "string"}, "focus_prop": {"type": "string"}, "fov": {"type": "number"}, "lens_mm": {"type": "number"}, "roll_deg": {"type": "number"}}, "additionalProperties": false}},
+    "lighting": {"type": "object", "required": ["preset", "key_intensity", "accent_color"], "properties": {"preset": {"type": "string"}, "key_intensity": {"type": "number", "minimum": 0}, "accent_color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}}, "additionalProperties": false},
+    "blocking": {"type": "array", "items": {"type": "object", "required": ["character_id", "position", "action", "emotion"], "properties": {"character_id": {"type": "string"}, "position": {"$ref": "#/$defs/vector3"}, "action": {"type": "string"}, "emotion": {"type": "string"}, "arm_drop_deg": {"type": "number", "minimum": 0, "maximum": 180}}, "additionalProperties": false}},
+    "notes": {"type": "string"}
+  },
+  "$defs": {"vector3": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}},
+  "additionalProperties": false
+}

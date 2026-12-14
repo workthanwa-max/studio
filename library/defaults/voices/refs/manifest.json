@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "note": "Replace any .wav here with a clean 3-8 second recording of a real Thai human speaker and update ref_text to instantly clone their natural voice.",
+  "refs": {
+    "watcher-narrator": {
+      "audio": "watcher-narrator.wav",
+      "ref_text": "แต่ก่อนที่ใครจะอธิบายได้ เสียงไซเรนก็ดังขึ้นตรงตามคำเตือนในสายเป๊ะทุกวินาที"
+    },
+    "thai-female-sharp": {
+      "audio": "thai-female-sharp.wav",
+      "ref_text": "สารวัตรรู้ได้ยังไง ฉันเพิ่งรับสายโทรศัพท์ปริศนานี้เมื่อไม่กี่วินาทีก่อนเองนะ"
+    },
+    "thai-male-authority": {
+      "audio": "thai-male-authority.wav",
+      "ref_text": "คุณอิง อย่าเพิ่งขยับไปไหน ผมมีหลักฐานที่ระบุว่าคุณรู้ล่วงหน้าเรื่องเหตุการณ์คืนนี้"
+    }
+  }
+}

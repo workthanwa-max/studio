@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.local/schemas/project-state.schema.json",
+  "title": "Hard-gated workflow state",
+  "type": "object",
+  "required": ["schema_version", "project_id", "config", "stages"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "config": {"type": "object", "required": ["fps", "resolution", "style_preset", "max_retries_per_gate"], "properties": {"fps": {"type": "integer", "minimum": 1, "maximum": 120}, "resolution": {"type": "object", "required": ["width", "height"], "properties": {"width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1}}, "additionalProperties": false}, "style_preset": {"type": "string"}, "max_retries_per_gate": {"const": 3}}, "additionalProperties": false},
+    "stages": {"type": "object", "required": ["0_plan", "1_audio", "2_assets", "3_scenes", "4_preview", "5_release"], "properties": {"0_plan": {"$ref": "#/$defs/stage"}, "1_audio": {"$ref": "#/$defs/stage"}, "2_assets": {"$ref": "#/$defs/stage"}, "3_scenes": {"$ref": "#/$defs/stage"}, "4_preview": {"$ref": "#/$defs/stage"}, "5_release": {"$ref": "#/$defs/stage"}}, "additionalProperties": false},
+    "next_action": {"type": "string"}
+  },
+  "$defs": {"stage": {"type": "object", "required": ["status", "artifact", "input_hash", "human_approved", "attempts", "last_error"], "properties": {"status": {"enum": ["LOCKED", "READY", "RUNNING", "WAITING_APPROVAL", "PASSED", "FAILED", "STALE"]}, "artifact": {"type": ["string", "null"]}, "input_hash": {"type": ["string", "null"], "pattern": "^(sha256:[0-9a-f]{64})?$"}, "human_approved": {"type": "boolean"}, "attempts": {"type": "integer", "minimum": 0, "maximum": 3}, "last_error": {"type": ["string", "null"]}}, "additionalProperties": false}},
+  "additionalProperties": false
+}

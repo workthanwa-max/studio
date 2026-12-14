@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "micro_behaviors": {
+    "auto_blink": {
+      "enabled": true,
+      "min_interval_sec": 2.2,
+      "max_interval_sec": 5.4,
+      "close_duration_sec": 0.08,
+      "open_duration_sec": 0.11,
+      "double_blink_probability": 0.15
+    },
+    "breathing": {
+      "enabled": true,
+      "cycle_sec": 3.8,
+      "chest_amplitude_deg": 1.4,
+      "shoulder_amplitude_m": 0.004
+    },
+    "gaze_saccade": {
+      "enabled": true,
+      "min_interval_sec": 1.4,
+      "max_interval_sec": 4.2,
+      "max_yaw_deg": 12.0,
+      "max_pitch_deg": 6.0,
+      "head_follow_ratio": 0.35
+    },
+    "weight_shift": {
+      "enabled": true,
+      "cycle_sec": 7.5,
+      "hip_sway_m": 0.018
+    },
+    "finger_idle": {
+      "enabled": true,
+      "curl_variance_deg": 4.0
+    }
+  }
+}

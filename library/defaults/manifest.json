@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "library_id": "studio-defaults",
+  "standard": "VRM 1.0 / VRMA",
+  "animations": {
+    "idle": {
+      "path": "animations/idle.fbx",
+      "loop": true,
+      "license": "CC0 1.0 (KinemIQ / Quaternius Universal Animation Library)"
+    },
+    "walk": {
+      "path": "animations/walk.fbx",
+      "loop": true,
+      "license": "CC0 1.0 (KinemIQ / Quaternius Universal Animation Library)"
+    },
+    "look_at_object": {
+      "path": "animations/look_at_object.fbx",
+      "loop": false,
+      "license": "CC0 1.0 (KinemIQ / Quaternius Universal Animation Library)"
+    }
+  },
+  "behaviors": {
+    "emotion_profiles": "behaviors/emotion-profiles.json",
+    "micro_behaviors": "behaviors/micro-behaviors.json"
+  },
+  "environments": {
+    "presets": "environments/presets.json"
+  },
+  "characters": {
+    "realistic-asian-female": {
+      "label": "โมเดลสมจริง VRM 1.0 + ARKit 52 + นิ้วมือครบ (Female)",
+      "path": "characters/realistic-asian-female.vrm",
+      "format": "vrm",
+      "immutable": true,
+      "sha256": "2374c55dd2f9c78c691159c6c5e15d628a956536ce7c9c1129ba274a64425b4c",
+      "description": "Realistic VRM 1.0 humanoid (Asian_F_1_Default) with ARKit 52 facial blendshapes & full finger rig (CC BY 4.0)."
+    },
+    "realistic-asian-male": {
+      "label": "โมเดลสมจริง VRM 1.0 + ARKit 52 + นิ้วมือครบ (Male)",
+      "path": "characters/realistic-asian-male.vrm",
+      "format": "vrm",
+      "immutable": true,
+      "sha256": "5e99d9fc7f17f69cb941eae25246d2b589a532f53f9a341729b0f623a0a1dac0",
+      "description": "Realistic VRM 1.0 humanoid (Asian_M_1_Default) with ARKit 52 facial blendshapes & full finger rig (CC BY 4.0)."
+    },
+    "base-humanoid-female": {
+      "label": "โมเดลเปลือยตั้งต้น (Female Humanoid VRM)",
+      "path": "characters/base-humanoid-female.vrm",
+      "format": "vrm",
+      "immutable": true,
+      "sha256": "b86b0b8a66d48911431d6f920a5211a974226f83aa672eca3f3dfade58ac346e",
+      "description": "Bare base VRM template; clone into projects/<series>/assets/characters/ before customizing."
+    },
+    "base-humanoid-male": {
+      "label": "โมเดลเปลือยตั้งต้น (Male Humanoid VRM)",
+      "path": "characters/base-humanoid-male.vrm",
+      "format": "vrm",
+      "immutable": true,
+      "sha256": "395d5b04696e888f07bc856ae01bf72a974b7e773132c7443dc59d1688045b8a",
+      "description": "Bare base VRM template; clone into projects/<series>/assets/characters/ before customizing."
+    }
+  }
+}

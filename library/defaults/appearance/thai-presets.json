@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "presets": {
+    "thai-modern-casual": {
+      "label": "ชุดลำลองคนไทยร่วมสมัย (ครีม-กรมท่า)",
+      "outfit_tint": "#e8dfd2",
+      "accent_color": "#23395b",
+      "accessories": []
+    },
+    "thai-noir-traveler": {
+      "label": "ชุดเดินทางกลางคืนพร้อมผ้าพันคอ",
+      "outfit_tint": "#d9cfc1",
+      "accent_color": "#b82026",
+      "accessories": ["scarf"]
+    },
+    "thai-official-uniform": {
+      "label": "เครื่องแบบเจ้าหน้าที่ไทย (กรมท่า-ทอง)",
+      "outfit_tint": "#182742",
+      "accent_color": "#d4a83a",
+      "accessories": ["cap"]
+    },
+    "thai-student-uniform": {
+      "label": "ชุดนักศึกษา/นักเรียนไทย (ขาว-กรมท่า)",
+      "outfit_tint": "#f4f5f7",
+      "accent_color": "#1a2b4c",
+      "accessories": []
+    },
+    "thai-traditional-chut": {
+      "label": "ชุดไทยประยุกต์โทนสุภาพ (ทองอ่อน-น้ำตาลไหม้)",
+      "outfit_tint": "#e5cca2",
+      "accent_color": "#7c4722",
+      "accessories": ["sash"]
+    }
+  }
+}

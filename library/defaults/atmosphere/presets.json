@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "presets": {
+    "blue-noir": {
+      "label": "กลางคืนโทนน้ำเงินกดดัน (Blue Noir)",
+      "bg_hex": "#101a28",
+      "fog_hex": "#132236",
+      "fog_density": 0.055,
+      "key_hex": "#9ebbd7",
+      "key_intensity": 2.2,
+      "rim_hex": "#3ba6d1",
+      "rim_intensity": 1.7,
+      "fill_hex": "#5f7a9a",
+      "fill_intensity": 0.55,
+      "particles": "mist",
+      "vignette": 0.45
+    },
+    "warm-thai-dusk": {
+      "label": "โพล้เพล้เมืองไทยโทนอุ่น (Thai Dusk)",
+      "bg_hex": "#2a1e1a",
+      "fog_hex": "#3d2a22",
+      "fog_density": 0.032,
+      "key_hex": "#ffb870",
+      "key_intensity": 2.1,
+      "rim_hex": "#7b90c8",
+      "rim_intensity": 1.1,
+      "fill_hex": "#c89d7c",
+      "fill_intensity": 0.65,
+      "particles": "dust",
+      "vignette": 0.30
+    },
+    "rainy-alley": {
+      "label": "ตรอกฝนตกกลางคืน (Rainy Alley)",
+      "bg_hex": "#0b121c",
+      "fog_hex": "#121e2e",
+      "fog_density": 0.068,
+      "key_hex": "#8db6d9",
+      "key_intensity": 1.9,
+      "rim_hex": "#e8a048",
+      "rim_intensity": 1.6,
+      "fill_hex": "#4b627d",
+      "fill_intensity": 0.50,
+      "particles": "rain",
+      "vignette": 0.52
+    },
+    "morning-temple": {
+      "label": "เช้าวันใหม่แสงแดดอ่อน (Morning Daylight)",
+      "bg_hex": "#dfe7ee",
+      "fog_hex": "#e6edf3",
+      "fog_density": 0.015,
+      "key_hex": "#fff4dc",
+      "key_intensity": 2.3,
+      "rim_hex": "#9cc8f0",
+      "rim_intensity": 0.9,
+      "fill_hex": "#e9eef5",
+      "fill_intensity": 0.85,
+      "particles": "dust",
+      "vignette": 0.12
+    },
+    "golden-train-interior": {
+      "label": "ภายในตู้รถไฟแสงทังสเตน (Warm Interior)",
+      "bg_hex": "#1f1916",
+      "fog_hex": "#2b221c",
+      "fog_density": 0.025,
+      "key_hex": "#ffd79c",
+      "key_intensity": 1.85,
+      "rim_hex": "#4a84c8",
+      "rim_intensity": 1.0,
+      "fill_hex": "#8e7968",
+      "fill_intensity": 0.60,
+      "particles": "dust",
+      "vignette": 0.38
+    },
+    "studio-stage": {
+      "label": "เวทีมาตรฐานกลาง (Studio Neutral)",
+      "bg_hex": "#e8edf3",
+      "fog_hex": "#e8edf3",
+      "fog_density": 0.008,
+      "key_hex": "#ffffff",
+      "key_intensity": 1.9,
+      "rim_hex": "#93c5fd",
+      "rim_intensity": 0.95,
+      "fill_hex": "#f8fafc",
+      "fill_intensity": 0.90,
+      "particles": "none",
+      "vignette": 0.08
+    }
+  }
+}

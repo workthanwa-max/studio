@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "emotions": {
+    "neutral": {
+      "label": "ปกติ",
+      "motion_speed": 1.0,
+      "posture_tension": 0.3,
+      "shoulder_drop": 0.0,
+      "head_pitch_deg": 0.0,
+      "eye_contact": 0.65,
+      "blink_rate_per_min": 16,
+      "expressions": { "neutral": 1.0, "happy": 0.0, "sad": 0.0, "angry": 0.0, "relaxed": 0.2, "surprised": 0.0 }
+    },
+    "happy": {
+      "label": "ดีใจ / ผ่อนคลาย",
+      "motion_speed": 1.08,
+      "posture_tension": 0.25,
+      "shoulder_drop": -0.02,
+      "head_pitch_deg": 3.0,
+      "eye_contact": 0.85,
+      "blink_rate_per_min": 18,
+      "expressions": { "neutral": 0.0, "happy": 0.8, "sad": 0.0, "angry": 0.0, "relaxed": 0.35, "surprised": 0.0 }
+    },
+    "sad": {
+      "label": "เศร้า / หมดแรง",
+      "motion_speed": 0.72,
+      "posture_tension": 0.15,
+      "shoulder_drop": 0.08,
+      "head_pitch_deg": -10.0,
+      "eye_contact": 0.25,
+      "blink_rate_per_min": 11,
+      "expressions": { "neutral": 0.0, "happy": 0.0, "sad": 0.85, "angry": 0.0, "relaxed": 0.0, "surprised": 0.0 }
+    },
+    "angry": {
+      "label": "โกรธ / ตึงเครียด",
+      "motion_speed": 1.18,
+      "posture_tension": 0.85,
+      "shoulder_drop": -0.04,
+      "head_pitch_deg": -4.0,
+      "eye_contact": 0.92,
+      "blink_rate_per_min": 10,
+      "expressions": { "neutral": 0.0, "happy": 0.0, "sad": 0.0, "angry": 0.85, "relaxed": 0.0, "surprised": 0.0 }
+    },
+    "uneasy": {
+      "label": "กังวล / ไม่สบายใจ",
+      "motion_speed": 0.88,
+      "posture_tension": 0.65,
+      "shoulder_drop": 0.03,
+      "head_pitch_deg": -3.5,
+      "eye_contact": 0.35,
+      "blink_rate_per_min": 24,
+      "expressions": { "neutral": 0.2, "happy": 0.0, "sad": 0.4, "angry": 0.1, "relaxed": 0.0, "surprised": 0.15 }
+    },
+    "fear": {
+      "label": "หวาดกลัว",
+      "motion_speed": 1.05,
+      "posture_tension": 0.92,
+      "shoulder_drop": -0.05,
+      "head_pitch_deg": 2.0,
+      "eye_contact": 0.45,
+      "blink_rate_per_min": 28,
+      "expressions": { "neutral": 0.0, "happy": 0.0, "sad": 0.35, "angry": 0.0, "relaxed": 0.0, "surprised": 0.65 }
+    },
+    "surprised": {
+      "label": "ตกใจ / ประหลาดใจ",
+      "motion_speed": 1.15,
+      "posture_tension": 0.7,
+      "shoulder_drop": -0.03,
+      "head_pitch_deg": 4.0,
+      "eye_contact": 0.9,
+      "blink_rate_per_min": 8,
+      "expressions": { "neutral": 0.0, "happy": 0.0, "sad": 0.0, "angry": 0.0, "relaxed": 0.0, "surprised": 0.9 }
+    }
+  }
+}

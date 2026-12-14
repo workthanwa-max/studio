@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "asset_id": "default-base-female",
+      "kind": "character",
+      "path": "defaults://characters/realistic-asian-female.vrm",
+      "version": 1,
+      "format": "vrm",
+      "animations": {
+        "idle": "defaults://animations/idle.fbx",
+        "walk": "defaults://animations/walk.fbx",
+        "look_at_object": "defaults://animations/look_at_object.fbx"
+      },
+      "license": "Immutable Studio Base Bare VRM Template"
+    },
+    {
+      "asset_id": "default-base-male",
+      "kind": "character",
+      "path": "defaults://characters/realistic-asian-male.vrm",
+      "version": 1,
+      "format": "vrm",
+      "animations": {
+        "idle": "defaults://animations/idle.fbx",
+        "walk": "defaults://animations/walk.fbx",
+        "look_at_object": "defaults://animations/look_at_object.fbx"
+      },
+      "license": "Immutable Studio Base Bare VRM Template"
+    },
+    {
+      "asset_id": "default-studio-stage",
+      "kind": "environment",
+      "path": "defaults://environments/presets.json",
+      "version": 1,
+      "format": "json"
+    }
+  ]
+}
